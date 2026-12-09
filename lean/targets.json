@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210421-E197-AhanjidehEkimYildizZOfDConjecture65",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an integer $d\\ge 2$, let $Z(d)$ be the least matching number $\\nu(G)$ among finite simple undirected graphs $G$ that are triangle-free, factor-critical, and $d$-regular when $d$ is even or almost $d$-regular when $d$ is odd. The matching number is the number of edges in a largest matching. Factor-critical means that deleting any vertex leaves a graph with a perfect matching. Almost $d$-regular means that one vertex has degree $d-1$ and every other vertex has degree $d$.\n\nThe conjecture asserts that for every odd integer $d\\ge 21$,\n$$\nZ(d)=\\left\\lfloor\\frac{5(d+1)}{4}\\right\\rfloor.\n$$\nIn this range, every graph in the defining class has matching number at least the displayed value, and some graph in the class attains it.",
+          "title": "Ahanjideh–Ekim–Yıldız Conjecture 6.5 on the minimum matching number Z(d) for odd d",
+          "value": "The equality selects the upper endpoint of the interval in Lemma 4.7 for every odd $d\\ge 21$. It makes the threshold $Z(d)$ in Theorem 4.8 explicit in that range."
+        },
+        "zh": {
+          "statement": "对整数 $d\\ge 2$，记 $Z(d)$ 为如下有限无向简单图 $G$ 的匹配数 $\\nu(G)$ 的最小值。要求 $G$ 不含三角形且是因子临界图。$d$ 为偶数时要求 $G$ 是 $d$-正则图，$d$ 为奇数时要求 $G$ 是几乎 $d$-正则图。匹配数是最大匹配的边数。因子临界是指删除任意一个顶点后，所得图都有完美匹配。几乎 $d$-正则是指有一个顶点的度为 $d-1$，其余所有顶点的度均为 $d$。\n\n猜想断言，对每个满足 $d\\ge 21$ 的奇整数 $d$，\n$$\nZ(d)=\\left\\lfloor\\frac{5(d+1)}{4}\\right\\rfloor.\n$$\n在此范围内，定义中的每个图的匹配数都至少为右端的值，并且存在一个图达到该值。",
+          "title": "奇数度下的最小匹配数 Z(d)（Ahanjideh–Ekim–Yıldız 猜想 6.5）",
+          "value": "该等式确定了引理 4.7 中的上界就是所有 $d\\ge 21$ 的奇数情形下的实际值，从而给出定理 4.8 在该范围内的显式阈值 $Z(d)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Milad Ahanjideh",
+          "Tınaz Ekim",
+          "Mehmet Akif Yıldız"
+        ],
+        "locator": "Section 6, Conjecture 6.5, printed p. 20 and PDF p. 20. See Definition 4.2 (p. 8) and the definitions in Section 2 (pp. 3–4).",
+        "path": "README.md",
+        "prior_credit": "Ahanjideh, Ekim and Yıldız give two-sided bounds for odd d in Lemma 4.7 of v1 and pose the exact value for odd d ≥ 21 in Conjecture 6.5. The TrureTuring project proves the full conjecture in D5.S3.Combinatorics.Graph.ComponentPacking.AhanjidehEkimYildizZ.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "afe12f49b01e1b3e455f2479395ca811580b7f22",
+        "sha256": "aba46fdd025a2837e101eb926384b5fc8ab0722a913c86657c5af512a0d80b48"
+      },
+      "state": "preparing",
+      "target_digest": "2e65760a62c4d485b3a99a4e68632232bd81d5430ecb69005339153e2590b21f"
+    }
+  }
 }
