@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $d\\ge 2$, let $Z(d)$ be the least matching number $\\nu(G)$ among finite simple undirected graphs $G$ that are triangle-free, factor-critical, and $d$-regular when $d$ is even or almost $d$-regular when $d$ is odd.",
+      "id": "defining-class-and-minimum",
+      "lean_fragment": "noncomputable def aey65Z (d : ℕ) : ℕ :=\n  sInf {m | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (if Even d then G.IsRegularOfDegree d else aey65IsAlmostRegular G d) ∧ G.CliqueFree 3 ∧\n      aey65IsFactorCritical G ∧ aey65MatchingNumber G = m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matching number is the number of edges in a largest matching.",
+      "id": "matching-number",
+      "lean_fragment": "noncomputable def aey65Matching (n k : ℕ) :=\n  { M : Finset (Sym2 (Fin n)) // M.card = k ∧\n    (∀ e ∈ M, ¬ e.IsDiag) ∧\n    (M : Set (Sym2 (Fin n))).Pairwise (fun e f => Disjoint e.toFinset f.toFinset) }\n\n/-- Count the matchings of size i whose edges lie in G. -/\nnoncomputable def aey65MatchingCount {n : ℕ} (G : SimpleGraph (Fin n)) (i : ℕ) : ℕ :=\n  Nat.card {M : aey65Matching n i // ∀ e ∈ M.val, e ∈ G.edgeSet}\n\n/-- The maximum number of edges in a matching. -/\nnoncomputable def aey65MatchingNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sSup {i | 0 < aey65MatchingCount G i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Factor-critical means that deleting any vertex leaves a graph with a perfect matching.",
+      "id": "factor-criticality",
+      "lean_fragment": "def aey65IsFactorCritical {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ v, ∃ M : (G.induce ({v}ᶜ : Set (Fin n))).Subgraph, M.IsPerfectMatching",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Almost $d$-regular means that one vertex has degree $d-1$ and every other vertex has degree $d$.",
+      "id": "almost-regular-degrees",
+      "lean_fragment": "def aey65IsAlmostRegular {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : ℕ) : Prop :=\n  ∃ w, G.degree w = d - 1 ∧ ∀ v, v ≠ w → G.degree v = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjectured equality is quantified over all odd integers $d\\ge 21$.",
+      "id": "degree-quantifier",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 21 ≤ d → Odd d → aey65Z d = 5 * (d + 1) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every odd integer $d\\ge 21$,\n$$\nZ(d)=\\left\\lfloor\\frac{5(d+1)}{4}\\right\\rfloor.\n$$\nIn this range, every graph in the defining class has matching number at least the displayed value, and some graph in the class attains it.",
+      "id": "exact-value-and-attainment",
+      "lean_fragment": "  ∀ d : ℕ, 21 ≤ d → Odd d → aey65Z d = 5 * (d + 1) / 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-afe12f49b01e1b3e455f2479395ca811580b7f22",
+  "reading": {
+    "en": {
+      "contribution": "The target states the exact minimum matching number for every odd degree at least 21. In the defining graph class this entails a universal lower bound and an attaining graph for each degree.",
+      "credit": "Milad Ahanjideh, Tınaz Ekim and Mehmet Akif Yıldız pose Conjecture 6.5 in arXiv:2207.02271v1 (2022). TrureTuring supplies the separately cited Lean theorem at the fixed revision.",
+      "motivation": "The threshold Z(d) controls the range of the extremal edge formula in Theorem 4.8. Lemma 4.7 gives an interval for odd d, and the conjecture selects its upper endpoint.",
+      "statement": "For an integer $d\\ge 2$, let $Z(d)$ be the least matching number $\\nu(G)$ among finite simple undirected graphs $G$ that are triangle-free, factor-critical, and $d$-regular when $d$ is even or almost $d$-regular when $d$ is odd. The matching number is the number of edges in a largest matching. Factor-critical means that deleting any vertex leaves a graph with a perfect matching. Almost $d$-regular means that one vertex has degree $d-1$ and every other vertex has degree $d$.\n\nThe conjecture asserts that for every odd integer $d\\ge 21$,\n$$\nZ(d)=\\left\\lfloor\\frac{5(d+1)}{4}\\right\\rfloor.\n$$\nIn this range, every graph in the defining class has matching number at least the displayed value, and some graph in the class attains it.",
+      "title": "Ahanjideh–Ekim–Yıldız Conjecture 6.5 on the minimum matching number Z(d) for odd d"
+    },
+    "zh": {
+      "contribution": "目标给出每个至少为 21 的奇数度下的精确最小匹配数，即定义中的每个图都满足该下界，并存在一个图达到它。",
+      "credit": "Milad Ahanjideh、Tınaz Ekim 和 Mehmet Akif Yıldız 在 arXiv:2207.02271v1（2022）提出猜想 6.5。固定提交中的 Lean 定理由 TrureTuring 提供。",
+      "motivation": "定理 4.8 用 Z(d) 作为极值边数公式的阈值。引理 4.7 给出奇数度情形的区间，猜想断言实际值达到区间上端。",
+      "statement": "对整数 $d\\ge 2$，记 $Z(d)$ 为如下有限无向简单图 $G$ 的匹配数 $\\nu(G)$ 的最小值。要求 $G$ 不含三角形且是因子临界图。$d$ 为偶数时要求 $G$ 是 $d$-正则图，$d$ 为奇数时要求 $G$ 是几乎 $d$-正则图。匹配数是最大匹配的边数。因子临界是指删除任意一个顶点后，所得图都有完美匹配。几乎 $d$-正则是指有一个顶点的度为 $d-1$，其余所有顶点的度均为 $d$。\n\n猜想断言，对每个满足 $d\\ge 21$ 的奇整数 $d$，\n$$\nZ(d)=\\left\\lfloor\\frac{5(d+1)}{4}\\right\\rfloor.\n$$\n在此范围内，定义中的每个图的匹配数都至少为右端的值，并且存在一个图达到该值。",
+      "title": "奇数度下的最小匹配数 Z(d)（Ahanjideh–Ekim–Yıldız 猜想 6.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210421-E197-AhanjidehEkimYildizZOfDConjecture65",
+  "review_scope": {
+    "boundary_cases": "Degree 21 is included and yields 27. A deficient vertex excludes Fin 0 in the odd branch. The natural infimum of an empty set would be zero, while Proposition 4.3 supplies witnesses in the claimed range.",
+    "correspondence": {
+      "conclusion": "The conclusion equates the least admissible matching number to the floor of 5(d+1)/4. The minimum includes both a lower bound and an attained value.",
+      "correspondence": "Finite graph relabeling, the disjoint-edge description of matchings, the vertex-deletion predicate and the natural quotient identify the paper’s statement with wishpool_target_prop.",
+      "definitions": "Section 2 supplies simple undirected graphs, the degree pattern, triangle-freeness, matching number and factor-criticality. The local Lean definitions encode them on finite carriers in the claimed odd range.",
+      "hypotheses": "The target quantifies over natural d with 21 ≤ d and Odd d. The degree restriction makes the odd branch of the minimum relevant and supplies a deficient-vertex requirement.",
+      "reviewer": "site-review-JC2sgnaEHgyJVWsW82mxjWB46Ew7QfTAj_f4h9GrTwc",
+      "scope": "The reviewed equivalence covers Conjecture 6.5 in full. The paper’s even-degree definition is context. A vacuous empty graph can enter the total Lean helper’s even-degree branch.",
+      "source_statement": "Conjecture 6.5 on printed and PDF page 20 states the equality for odd d at least 21. Definition 4.2 on page 8 specifies the minimum."
+    },
+    "dependencies": "The target imports Mathlib and defines the remaining matching and extremum operations locally. The separately credited proof uses the fixed TrureTuring declaration result and remains subject to the repository CI.",
+    "domains": "The positive integer d is represented by a natural number. Fin n with n existentially quantified covers finite vertex sets, and the graph is simple and undirected.",
+    "nonvacuity": "Proposition 4.3 gives a triangle-free, factor-critical, almost regular graph B_d with the displayed matching number for each odd d in range. Lemma 4.7 gives the partial interval available in v1.",
+    "preparer": "site-publication-afe12f49b01e1b3e455f2479395ca811580b7f22",
+    "reviewer": "site-review-JC2sgnaEHgyJVWsW82mxjWB46Ew7QfTAj_f4h9GrTwc",
+    "source_sha256": "aba46fdd025a2837e101eb926384b5fc8ab0722a913c86657c5af512a0d80b48",
+    "target_digest": "2e65760a62c4d485b3a99a4e68632232bd81d5430ecb69005339153e2590b21f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Milad Ahanjideh",
+      "Tınaz Ekim",
+      "Mehmet Akif Yıldız"
+    ],
+    "locator": "Section 6, Conjecture 6.5, printed p. 20 and PDF p. 20. See Definition 4.2 (p. 8) and the definitions in Section 2 (pp. 3–4).",
+    "path": "README.md",
+    "prior_credit": "Ahanjideh, Ekim and Yıldız give two-sided bounds for odd d in Lemma 4.7 of v1 and pose the exact value for odd d ≥ 21 in Conjecture 6.5. The TrureTuring project proves the full conjecture in D5.S3.Combinatorics.Graph.ComponentPacking.AhanjidehEkimYildizZ.result at commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "afe12f49b01e1b3e455f2479395ca811580b7f22",
+    "sha256": "aba46fdd025a2837e101eb926384b5fc8ab0722a913c86657c5af512a0d80b48"
+  },
+  "source_digest": "aba46fdd025a2837e101eb926384b5fc8ab0722a913c86657c5af512a0d80b48",
+  "sources": {
+    "README.md": {
+      "sha256": "aba46fdd025a2837e101eb926384b5fc8ab0722a913c86657c5af512a0d80b48"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The finite type of all collections of k loop-free, vertex-disjoint unordered edges. -/\nnoncomputable def aey65Matching (n k : ℕ) :=\n  { M : Finset (Sym2 (Fin n)) // M.card = k ∧\n    (∀ e ∈ M, ¬ e.IsDiag) ∧\n    (M : Set (Sym2 (Fin n))).Pairwise (fun e f => Disjoint e.toFinset f.toFinset) }\n\n/-- Count the matchings of size i whose edges lie in G. -/\nnoncomputable def aey65MatchingCount {n : ℕ} (G : SimpleGraph (Fin n)) (i : ℕ) : ℕ :=\n  Nat.card {M : aey65Matching n i // ∀ e ∈ M.val, e ∈ G.edgeSet}\n\n/-- The maximum number of edges in a matching. -/\nnoncomputable def aey65MatchingNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sSup {i | 0 < aey65MatchingCount G i}\n\n/-- One vertex has degree d - 1 and all other vertices have degree d. -/\ndef aey65IsAlmostRegular {n : ℕ} (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : ℕ) : Prop :=\n  ∃ w, G.degree w = d - 1 ∧ ∀ v, v ≠ w → G.degree v = d\n\n/-- Deleting any vertex leaves a graph with a perfect matching. -/\ndef aey65IsFactorCritical {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ v, ∃ M : (G.induce ({v}ᶜ : Set (Fin n))).Subgraph, M.IsPerfectMatching\n\nopen Classical in\n/-- The minimum matching number in Definition 4.2 of arXiv:2207.02271v1. -/\nnoncomputable def aey65Z (d : ℕ) : ℕ :=\n  sInf {m | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n    (if Even d then G.IsRegularOfDegree d else aey65IsAlmostRegular G d) ∧ G.CliqueFree 3 ∧\n      aey65IsFactorCritical G ∧ aey65MatchingNumber G = m}\n\n/-- Ahanjideh–Ekim–Yıldız Conjecture 6.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 21 ≤ d → Odd d → aey65Z d = 5 * (d + 1) / 4\n",
+    "state": "preparing",
+    "target_digest": "2e65760a62c4d485b3a99a4e68632232bd81d5430ecb69005339153e2590b21f"
+  },
+  "target_id": "proposition"
+}

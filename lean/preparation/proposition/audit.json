@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The total Lean helper can admit Fin 0 through the even branch because all vertex conditions there are vacuous. The odd branch requires a vertex and excludes this case.",
+      "clause": "defining-class-and-minimum",
+      "conclusion": "aey65Z takes the natural infimum of the matching numbers attained in the defining class. On a nonempty subset of the naturals this is its least element.",
+      "definitions": "SimpleGraph represents simple undirected graphs, and CliqueFree 3 excludes triangles. The remaining conjuncts impose the parity-specific degrees and factor-criticality.",
+      "dependencies": "The frozen definition uses Mathlib SimpleGraph and the three local definitions for degree pattern, factor-criticality and matching number.",
+      "hypotheses": "Definition 4.2 introduces Z for integers d at least two. Conjecture 6.5 uses it with odd d at least twenty-one, so the almost regular branch applies.",
+      "nonvacuity": "Proposition 4.3 supplies an admissible graph B_d for every odd degree in the target range, so the infimum is taken over an inhabited set.",
+      "quantifiers": "The set uses an existential graph and carrier size for each natural matching number. Every finite simple graph has a relabeling on Fin n.",
+      "scope_and_credit": "Definition 4.2 on page 8 belongs to Ahanjideh, Ekim and Yıldız. This comparison of the formal minimum applies to the odd instances used in their Conjecture 6.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matching has size zero for any graph. In a graph with no edges it is the unique matching and the matching number is zero.",
+      "clause": "matching-number",
+      "conclusion": "Taking the natural supremum of all attainable matching sizes gives the maximum number of edges of a matching, the paper’s nu of G.",
+      "definitions": "Sym2 makes the edges unordered. The non-diagonal and pairwise disjointness tests give edges with distinct endpoints and no shared vertex.",
+      "dependencies": "Nat.card counts the finite subtype of matchings supported in G, and sSup is used on the resulting bounded set of sizes.",
+      "hypotheses": "The carrier Fin n is finite, and every edge of the edge collection is required to lie in the given simple graph.",
+      "nonvacuity": "Every graph has at least the empty matching, and each matching size is bounded by the number of unordered edges of the finite carrier.",
+      "quantifiers": "For each size i, positive cardinality says that some collection of exactly i graph edges is a matching.",
+      "scope_and_credit": "The matching number is defined in Section 2 on page 3. The argument carries that definition into the minimization in Definition 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Factor-criticality alone is vacuous on Fin 0. The deficient-vertex witness in the degree pattern rules out that carrier in the quantified odd range.",
+      "clause": "factor-criticality",
+      "conclusion": "Every single-vertex deletion has a matching covering every surviving vertex, which is the paper’s factor-criticality condition.",
+      "definitions": "The vertex complement removes exactly v. IsPerfectMatching is applied to a subgraph of the induced graph, keeping the surviving graph edges.",
+      "dependencies": "Mathlib provides graph induction, subgraphs and perfect matchings. The frozen target quantifies the matching independently for each deleted vertex.",
+      "hypotheses": "The property is tested on each graph considered for the minimum, together with its degree pattern and triangle-freeness.",
+      "nonvacuity": "Proposition 4.3 verifies factor-criticality for the example graphs establishing existence in Definition 4.2.",
+      "quantifiers": "For every vertex v of the graph there must exist a perfect matching of the graph induced on the complement of that vertex.",
+      "scope_and_credit": "The closing paragraph of page 4 defines factor-criticality. Its use here is for the graph class of Conjecture 6.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint d equal to twenty-one requires degree twenty at the deficient vertex and degree twenty-one at every other vertex.",
+      "clause": "almost-regular-degrees",
+      "conclusion": "Since d minus one differs from d throughout the target range, the formula specifies exactly one deficient vertex.",
+      "definitions": "The degree counts neighbors in the input simple graph. The parity test in aey65Z selects this local almost-regular predicate for odd d.",
+      "dependencies": "The predicate uses Mathlib degree on a finite simple graph with decidable adjacency. The graph and the degree bound are the same in the paper and Lean.",
+      "hypotheses": "The natural number d is odd and at least twenty-one when the target uses this condition, giving d minus one a positive value.",
+      "nonvacuity": "The existential deficient vertex makes the carrier nonempty, and Proposition 4.3 supplies witnesses for the whole odd range.",
+      "quantifiers": "There is a vertex w of degree d minus one, and the universal quantifier over v different from w enforces degree d for every other vertex.",
+      "scope_and_credit": "This degree pattern comes from Section 2 on page 3. It is the odd branch of the original authors’ Definition 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The hypotheses admit 21 and 23, exclude all even degrees, and exclude every odd degree below 21.",
+      "clause": "degree-quantifier",
+      "conclusion": "For each admitted degree the result is an equality for Z(d), with the minimization already built into its definition.",
+      "definitions": "Odd d is the natural-number parity predicate. Positive integers in the paper’s range can be represented uniquely as natural numbers.",
+      "dependencies": "The quantifier and parity are stated using the natural numbers, with aey65Z defined within the frozen Mathlib target.",
+      "hypotheses": "The bound 21 ≤ d includes the endpoint, and the Odd d predicate imposes precisely the parity in Conjecture 6.5.",
+      "nonvacuity": "The domain contains 21 and arbitrarily large odd naturals, and Proposition 4.3 supplies a member of the graph class at each degree.",
+      "quantifiers": "The quantifier ranges over each natural d and takes proofs of 21 ≤ d and Odd d as hypotheses before the equation.",
+      "scope_and_credit": "The quantifier comes from Conjecture 6.5 on page 20. Conjectures 6.1 and 6.4 on edge counts are separate claims.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the inclusive endpoint d equal to twenty-one, the quotient is the floor of one hundred ten divided by four, giving twenty-seven.",
+      "clause": "exact-value-and-attainment",
+      "conclusion": "Equality states the exact least matching number. In the inhabited natural set its least element belongs to the set, which gives attainment as well as the lower bound.",
+      "definitions": "The numerator is five times d plus one in parentheses, and Lean division by four on the naturals produces the floor of that fraction.",
+      "dependencies": "The equation follows the original notation through natural infimum and natural division. The upstream declaration is a separately credited proof of the same direction.",
+      "hypotheses": "The set whose infimum is used has witnesses by Proposition 4.3, and its elements are the admissible matching numbers specified in Definition 4.2.",
+      "nonvacuity": "The finite construction B_d in Proposition 4.3 gives an admissible graph at the proposed value. Thus the assertion has both a witness condition and a lower-bound condition.",
+      "quantifiers": "Each odd degree at least twenty-one is covered, giving a lower bound on every admissible graph and an attaining graph for that degree.",
+      "scope_and_credit": "Conjecture 6.5 states this equality. Lemma 4.7 brackets the value in the paper, and the full Lean theorem is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d25c9683ab9ff751d75d0873d24b5ca8e81a875e1756b59e2030843e14f40549",
+  "repository": "lean4human/L4H-20261209-210421-E197-AhanjidehEkimYildizZOfDConjecture65",
+  "reviewer_operation": "site-review-JC2sgnaEHgyJVWsW82mxjWB46Ew7QfTAj_f4h9GrTwc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and v1 Conjecture 6.5 agree on the whole odd-degree range, the natural floor and the direction of the equality. Definition 4.2 and Section 2 fix the graph class, matching number, unique deficient vertex and perfect matchings after all single-vertex deletions. Proposition 4.3 supplies a witness for the minimum. The comparisons cover all requirements used by the conjecture, with the paper’s even-degree background and the Lean helper’s empty-carrier edge case recorded in the scope.",
+  "source_digest": "aba46fdd025a2837e101eb926384b5fc8ab0722a913c86657c5af512a0d80b48",
+  "target_id": "proposition"
+}
