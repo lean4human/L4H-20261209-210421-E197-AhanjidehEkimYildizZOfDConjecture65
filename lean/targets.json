@@ -24,6 +24,30 @@
           "value": "该等式确定了引理 4.7 中的上界就是所有 $d\\ge 21$ 的奇数情形下的实际值，从而给出定理 4.8 在该范围内的显式阈值 $Z(d)$。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree 21 is included and yields 27. A deficient vertex excludes Fin 0 in the odd branch. The natural infimum of an empty set would be zero, while Proposition 4.3 supplies witnesses in the claimed range.",
+        "correspondence": {
+          "conclusion": "The conclusion equates the least admissible matching number to the floor of 5(d+1)/4. The minimum includes both a lower bound and an attained value.",
+          "correspondence": "Finite graph relabeling, the disjoint-edge description of matchings, the vertex-deletion predicate and the natural quotient identify the paper’s statement with wishpool_target_prop.",
+          "definitions": "Section 2 supplies simple undirected graphs, the degree pattern, triangle-freeness, matching number and factor-criticality. The local Lean definitions encode them on finite carriers in the claimed odd range.",
+          "hypotheses": "The target quantifies over natural d with 21 ≤ d and Odd d. The degree restriction makes the odd branch of the minimum relevant and supplies a deficient-vertex requirement.",
+          "reviewer": "site-review-JC2sgnaEHgyJVWsW82mxjWB46Ew7QfTAj_f4h9GrTwc",
+          "scope": "The reviewed equivalence covers Conjecture 6.5 in full. The paper’s even-degree definition is context. A vacuous empty graph can enter the total Lean helper’s even-degree branch.",
+          "source_statement": "Conjecture 6.5 on printed and PDF page 20 states the equality for odd d at least 21. Definition 4.2 on page 8 specifies the minimum."
+        },
+        "dependencies": "The target imports Mathlib and defines the remaining matching and extremum operations locally. The separately credited proof uses the fixed TrureTuring declaration result and remains subject to the repository CI.",
+        "domains": "The positive integer d is represented by a natural number. Fin n with n existentially quantified covers finite vertex sets, and the graph is simple and undirected.",
+        "evidence": {
+          "audit_sha256": "70d1c50816eba1d38384f234d059f9ee7c67873ffe2bf7812b078cc88967ac44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d25c9683ab9ff751d75d0873d24b5ca8e81a875e1756b59e2030843e14f40549"
+        },
+        "nonvacuity": "Proposition 4.3 gives a triangle-free, factor-critical, almost regular graph B_d with the displayed matching number for each odd d in range. Lemma 4.7 gives the partial interval available in v1.",
+        "preparer": "site-publication-afe12f49b01e1b3e455f2479395ca811580b7f22",
+        "reviewer": "site-review-JC2sgnaEHgyJVWsW82mxjWB46Ew7QfTAj_f4h9GrTwc",
+        "source_sha256": "aba46fdd025a2837e101eb926384b5fc8ab0722a913c86657c5af512a0d80b48",
+        "target_digest": "2e65760a62c4d485b3a99a4e68632232bd81d5430ecb69005339153e2590b21f"
+      },
       "source": {
         "authors": [
           "Milad Ahanjideh",
@@ -36,7 +60,7 @@
         "revision": "afe12f49b01e1b3e455f2479395ca811580b7f22",
         "sha256": "aba46fdd025a2837e101eb926384b5fc8ab0722a913c86657c5af512a0d80b48"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2e65760a62c4d485b3a99a4e68632232bd81d5430ecb69005339153e2590b21f"
     }
   }
